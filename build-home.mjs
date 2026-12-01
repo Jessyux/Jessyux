@@ -32,9 +32,9 @@ function copy(rel){
 // the playground's shared scripts and styles
 if (existsSync(resolve(ROOT, 'a11y'))) readdirSync(resolve(ROOT, 'a11y')).forEach(f => copy('a11y/' + f));
 
-// Loafboard lives at loafboard.jessyux.com (its own Worker, see wrangler.loafboard.jsonc). /loafboard/ is only a handoff to it.
+// Loafboard lives at loaf.jessyux.com (its own Worker, see wrangler.loafboard.jsonc). /loafboard/ is only a handoff to it.
 mkdirSync(resolve(DIST, 'loafboard'), { recursive: true });
-writeFileSync(resolve(DIST, 'loafboard/index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loafboard</title><meta name="robots" content="noindex"><link rel="canonical" href="https://loafboard.jessyux.com/"><meta http-equiv="refresh" content="0;url=https://loafboard.jessyux.com/"></head><body><p>Loafboard has moved to <a href="https://loafboard.jessyux.com/">loafboard.jessyux.com</a>.</p></body></html>`);
+writeFileSync(resolve(DIST, 'loafboard/index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loafboard</title><meta name="robots" content="noindex"><link rel="canonical" href="https://loaf.jessyux.com/"><meta http-equiv="refresh" content="0;url=https://loaf.jessyux.com/"></head><body><p>Loafboard has moved to <a href="https://loaf.jessyux.com/">loaf.jessyux.com</a>.</p></body></html>`);
 
 // images the page references by path
 const html = readFileSync(resolve(ROOT, 'index.html'), 'utf8');

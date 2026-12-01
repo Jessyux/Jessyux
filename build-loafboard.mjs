@@ -1,4 +1,4 @@
-// Builds dist-loafboard/, the static site for the Loafboard Worker (loafboard.jessyux.com):
+// Builds dist-loafboard/, the static site for the Loafboard Worker (loaf.jessyux.com):
 // loafboard/index.html plus its cats/ art. Run before a deploy:
 //   node build-loafboard.mjs && npx --yes wrangler@4 deploy -c wrangler.loafboard.jsonc
 import { mkdirSync, copyFileSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
