@@ -7,7 +7,7 @@
    references, so the 100+ MB of source art in img/vinyl-examples stays out of
    the deploy. Never hand-edit dist/.
    ========================================================================== */
-import { readFileSync, mkdirSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, copyFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -32,12 +32,9 @@ function copy(rel){
 // the playground's shared scripts and styles
 if (existsSync(resolve(ROOT, 'a11y'))) readdirSync(resolve(ROOT, 'a11y')).forEach(f => copy('a11y/' + f));
 
-// Loafboard prototype, served at jessyux.com/loafboard/ (index.html plus its cats/ art, relative links)
-if (existsSync(resolve(ROOT, 'loafboard'))) {
-  copy('loafboard/index.html');
-  const cats = resolve(ROOT, 'loafboard/cats');
-  if (existsSync(cats)) readdirSync(cats).forEach(f => copy('loafboard/cats/' + f));
-}
+// Loafboard lives at loafboard.jessyux.com (its own Worker, see wrangler.loafboard.jsonc). /loafboard/ is only a handoff to it.
+mkdirSync(resolve(DIST, 'loafboard'), { recursive: true });
+writeFileSync(resolve(DIST, 'loafboard/index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loafboard</title><meta name="robots" content="noindex"><link rel="canonical" href="https://loafboard.jessyux.com/"><meta http-equiv="refresh" content="0;url=https://loafboard.jessyux.com/"></head><body><p>Loafboard has moved to <a href="https://loafboard.jessyux.com/">loafboard.jessyux.com</a>.</p></body></html>`);
 
 // images the page references by path
 const html = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
