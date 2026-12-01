@@ -1442,9 +1442,9 @@ av.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
 @media(prefers-reduced-motion:reduce){.jxp-item{transition:none}.jxp-item:hover{transform:none}}
 </style>
 <script id="jx-play-js">
-/* Playground hub. LOAFBOARD_URL: swap for the public address once Loafboard has one. */
+/* Playground hub. Loafboard is served from this site at /loafboard/ (build-home.mjs copies the loafboard/ folder into dist). */
 window.jxPlay=(function(){
-  var LOAFBOARD_URL='https://claude.ai/artifact/Dy966H3pBmscp2WuH6kbhW',WHISKER_URL='https://whisker.jessyux.com/';
+  var LOAFBOARD_URL='/loafboard/',WHISKER_URL='https://whisker.jessyux.com/';
   var el,last;
   function build(){
     el=document.createElement('div');el.className='jxp';
@@ -1452,7 +1452,7 @@ window.jxPlay=(function(){
     el.innerHTML='<div class="jxp-card" role="dialog" aria-modal="true" aria-labelledby="jxpT"><button class="jxp-x" type="button" aria-label="Close">&#10005;</button><h2 id="jxpT">Playground</h2><p class="sub">Things I make for fun.</p><div class="jxp-grid">'
      +(a11y?'<button class="jxp-item" type="button" data-a="a11y"><img src="img/floaties/ducky.webp" alt=""><b>Accessibility</b><span>Change the site, see why</span></button>':'')
      +'<a class="jxp-item" href="'+WHISKER_URL+'"><img src="img/floaties/paw.webp" alt=""><b>Whisker Isles</b><span>Cat board game</span></a>'
-     +'<a class="jxp-item" href="'+LOAFBOARD_URL+'" target="_blank" rel="noopener"><img src="img/floaties/loafboard.webp" alt=""><b>Loafboard</b><span>Inspiration board</span></a></div></div>';
+     +'<a class="jxp-item" href="'+LOAFBOARD_URL+'"><img src="img/floaties/loafboard.webp" alt=""><b>Loafboard</b><span>Inspiration board</span></a></div></div>';
     document.body.appendChild(el);
     el.addEventListener('click',function(e){
       if(e.target===el||e.target.closest('.jxp-x'))return close();

@@ -32,6 +32,13 @@ function copy(rel){
 // the playground's shared scripts and styles
 if (existsSync(resolve(ROOT, 'a11y'))) readdirSync(resolve(ROOT, 'a11y')).forEach(f => copy('a11y/' + f));
 
+// Loafboard prototype, served at jessyux.com/loafboard/ (index.html plus its cats/ art, relative links)
+if (existsSync(resolve(ROOT, 'loafboard'))) {
+  copy('loafboard/index.html');
+  const cats = resolve(ROOT, 'loafboard/cats');
+  if (existsSync(cats)) readdirSync(cats).forEach(f => copy('loafboard/cats/' + f));
+}
+
 // images the page references by path
 const html = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
 const refs = new Set(html.match(/img\/[\w\-./]+\.(?:webp|png|jpe?g|svg)/g) || []);
