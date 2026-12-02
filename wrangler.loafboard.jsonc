@@ -1,14 +1,19 @@
 {
-  // The Loafboard Worker at loaf.jessyux.com. Static only (no code, no bindings), like the game's
-  // Worker it is separate from the portfolio so a deploy of one never touches the other:
+  // The Loafboard Worker at loaf.jessyux.com. The board is static (dist-loafboard/); only /api/* runs
+  // worker/loafboard.mjs (link import: /api/unfurl and /api/img). Separate from the portfolio so a
+  // deploy of one never touches the other. Optional secret META_TOKEN enables Instagram oEmbed:
+  //   npx wrangler secret put META_TOKEN -c wrangler.loafboard.jsonc
   //   node build-loafboard.mjs && npx --yes wrangler@4 deploy -c wrangler.loafboard.jsonc
   "name": "loafboard",
   "compatibility_date": "2026-10-19",
+  "main": "worker/loafboard.mjs",
   "workers_dev": false,
   "routes": [
     { "pattern": "loaf.jessyux.com", "zone_name": "jessyux.com", "custom_domain": true }
   ],
   "assets": {
-    "directory": "./dist-loafboard"
+    "directory": "./dist-loafboard",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
   }
 }
