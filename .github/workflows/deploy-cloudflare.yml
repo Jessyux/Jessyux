@@ -1,0 +1,42 @@
+# Deploys the two Cloudflare Workers from this branch, so nothing has to run on a laptop.
+# Needs two repo secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
+# (Settings > Secrets and variables > Actions). Whisker Isles deploys from its own branch.
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: [accessibility-playground]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  loafboard:
+    name: Loafboard (loaf.jessyux.com)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build-loafboard.mjs
+      - run: npx --yes wrangler@4 deploy -c wrangler.loafboard.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  portfolio:
+    name: Portfolio (jessyux.com)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build-home.mjs && node redesign-2026/build.mjs
+      - run: npx --yes wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
