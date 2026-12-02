@@ -2,6 +2,9 @@
 dist/
 node_modules/
 .wrangler/
+.dev.vars
 .claude/settings.local.json
 Thumbs.db
 .DS_Store
+dist-loafboard/
+dist-game/

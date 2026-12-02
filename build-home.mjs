@@ -7,7 +7,7 @@
    references, so the 100+ MB of source art in img/vinyl-examples stays out of
    the deploy. Never hand-edit dist/.
    ========================================================================== */
-import { readFileSync, mkdirSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, copyFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,7 +25,16 @@ function copy(rel){
 }
 
 // the page itself, favicon and CV if they are in the project root
-['index.html', 'favicon.svg', 'Jessy_Chappell_CV.pdf'].forEach(f => { if (existsSync(resolve(ROOT, f))) copy(f); });
+// pm.html is the PM showcase: self-contained, unlinked, served at jessyux.com/pm
+// bps.html is the same showcase framed for Best Practice Software, served at jessyux.com/bps
+['index.html', 'pm.html', 'bps.html', 'product-manager.html', 'sand.html', 'sand-admin.html', 'whisker-isles.html', 'favicon.svg', 'Jessy_Chappell_CV.pdf'].forEach(f => { if (existsSync(resolve(ROOT, f))) copy(f); });
+
+// the playground's shared scripts and styles
+if (existsSync(resolve(ROOT, 'a11y'))) readdirSync(resolve(ROOT, 'a11y')).forEach(f => copy('a11y/' + f));
+
+// Loafboard lives at loaf.jessyux.com (its own Worker, see wrangler.loafboard.jsonc). /loafboard/ is only a handoff to it.
+mkdirSync(resolve(DIST, 'loafboard'), { recursive: true });
+writeFileSync(resolve(DIST, 'loafboard/index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loafboard</title><meta name="robots" content="noindex"><link rel="canonical" href="https://loaf.jessyux.com/"><meta http-equiv="refresh" content="0;url=https://loaf.jessyux.com/"></head><body><p>Loafboard has moved to <a href="https://loaf.jessyux.com/">loaf.jessyux.com</a>.</p></body></html>`);
 
 // images the page references by path
 const html = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
@@ -34,6 +43,9 @@ const refs = new Set(html.match(/img\/[\w\-./]+\.(?:webp|png|jpe?g|svg)/g) || []
 // the swimming fish sprites are named in script (img/vinyl/fish-<name>.webp), so take the whole folder
 const vinyl = resolve(ROOT, 'img/vinyl');
 if (existsSync(vinyl)) readdirSync(vinyl).forEach(f => refs.add('img/vinyl/' + f));
+
+// the Home floatie (a11y/home-float.css) that every page uses to go back home
+refs.add('img/floaties/home.webp');
 
 let n = 0;
 [...refs].sort().forEach(rel => { if (copy(rel)) n++; });

@@ -12,6 +12,10 @@
 <script>if(window.parent!==window)document.documentElement.classList.add('embed')</script>
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="/a11y/a11y.css">
+<link rel="stylesheet" href="/a11y/classic-case.css">
+<script src="/a11y/settings.js"></script>
+<script>juxA11y.apply(document.documentElement)</script>
 </head>
 
 <body>
@@ -22,7 +26,7 @@
 <div id="mread">0 m</div>
 <aside id="rail">
   <a class="railhome" id="railHome" href="../../index.html" aria-label="Home">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+    <img src="../../img/floaties/home.webp" alt="" width="40" height="40">
     <span>Home</span>
   </a>
   <div aria-hidden="true">
@@ -301,5 +305,8 @@
 </main>
 
 <script src="../assets/js/dive.js"></script>
+<script src="/a11y/contrast.js"></script>
+<script src="/a11y/panel.js"></script>
+<script>juxPanel.mount({view:"case",showFloatingButton:true,reloadOnMotion:true})</script>
 </body>
 </html>
