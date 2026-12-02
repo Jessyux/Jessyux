@@ -1729,7 +1729,24 @@ button.code-chip{font:inherit;cursor:pointer}
   .start-online .lb-scroll{flex:1;overflow-y:auto}
   .start-online .saved-games{flex:0 1 auto;min-height:0;overflow:auto;padding:2px 6px 4px 2px}
   .start-online .lb th:nth-child(5),.start-online .lb td:nth-child(5){display:none}
+  .start-online .crew-pick{margin-top:auto;padding-top:18px}
+  /* the online lobby: leaderboard | the cat corner and chat | your games, like in person */
+  .start.lobby{max-width:none}
+  .lobby-cols{display:grid;grid-template-columns:minmax(260px,380px) 828px minmax(260px,380px);justify-content:center;column-gap:24px;padding:0 24px;align-items:stretch}
+  .lobby-cols > .lb-card{grid-column:1;grid-row:1}
+  .lobby-cols > .corner-frame{grid-column:2;grid-row:1}
+  .lobby-cols > .lobby-games{grid-column:3;grid-row:1}
+  .lobby-cols > .chat-slot{grid-column:2;grid-row:2}
+  /* side cards end where the room ends; the room's own margin makes space for the buttons hanging off it */
+  .lobby-cols > .lb-card,.lobby-cols > .lobby-games{display:flex;flex-direction:column;contain:size;margin:0 0 58px;padding:24px 18px 20px;font-size:.92rem}
+  .lobby-cols .lb-scroll{flex:1;overflow-y:auto}
+  .lobby-cols .lb th:nth-child(5),.lobby-cols .lb td:nth-child(5){display:none}
+  .lobby-cols .saved-games{flex:0 1 auto;min-height:0;overflow:auto;padding:2px 6px 4px 2px}
+  .lobby-cols > .lobby-games{gap:14px}
 }
+/* under 1420px the online lobby stays one column, with only the cat corner and chat */
+@media (max-width:1419px){ .lobby-cols > .lb-card,.lobby-cols > .lobby-games{display:none} }
+
 @media (max-width:420px){
   .crew-rest,.lb-card{--fw:7px;padding:20px 16px}
   .btn.big{font-size:1.05rem;padding:.55em .6em}
@@ -5903,9 +5920,9 @@ function breedPicker(sel, taken, fn){
   return `<div class="breeds" role="radiogroup" aria-label="Pick your cat">${BREEDS.map((b,i)=>`<button role="radio" aria-checked="${sel===i}" aria-label="${b.label}" title="${b.label}" ${taken.includes(i)?'disabled':''} onclick="${fn}(${i})" style="--pc:${b.color}">${catArt(i)}</button>`).join('')}</div>`;
 }
 /* online games on this device: started ones first, then lobbies still waiting, then finished ones */
-function myGamesList(busy){
+function myGamesList(busy, skip){
   const order = {playing:0, pending:1, over:2};
-  const g = myGames().sort((a,b)=>order[a.state]-order[b.state]);
+  const g = myGames().filter(x=>x.code!==skip).sort((a,b)=>order[a.state]-order[b.state]);
   if(!g.length) return '';
   const tag = {playing:'In play', pending:'Lobby, not started', over:'Finished'};
   const GO = {playing:'Continue', pending:'Open lobby', over:'See results'};
@@ -5916,7 +5933,7 @@ function myGamesList(busy){
     const hist = `<button class="btn small" onclick="G.gameHist('${esc(x.code)}')" aria-label="History for ${esc(x.code)}">History</button>`;
     const go = `<button class="btn small" ${busy?'disabled':''} onclick="${x.state==='over'?'G.seeResult':'G.rejoin'}('${esc(x.code)}')" aria-label="${GO[x.state]} ${esc(x.code)}">${GO[x.state]}</button>`;
     return `<li class="my-game"><b>${esc(x.code)}</b><span class="mg-tag ${x.state}">${tag[x.state]}</span><span class="mg-btns">${del}${hist}${go}</span></li>`; }).join('');
-  return `<div class="my-games"><h3>Your online games</h3><ul>${rows}</ul></div>`;
+  return `<div class="my-games saved-games"><h3>Your online games</h3><ul>${rows}</ul></div>`;
 }
 /* ---------- saved in-person games ---------- */
 function listNames(a){ return a.length<3 ? a.join(' & ') : a.slice(0,-1).join(', ')+' & '+a[a.length-1]; }
@@ -5935,6 +5952,16 @@ function savedGamesHTML(){
       <div class="sv-acts"><button class="btn small primary" onclick="${g.code?`G.resumeOnline('${g.code}','${g.id}')`:`G.resume('${g.id}')`}" aria-label="${st==='over'?'See the result of':'Continue'} the game with ${who}">${st==='over'?'See result':'Continue'}</button><button class="btn small" onclick="G.forgetSave('${g.id}')" aria-label="Delete the game with ${who}">Delete</button></div>
     </details></li>`; }).join('');
   return `<div class="my-games saved-games"><h3>Saved games</h3><ul>${rows}</ul></div>`;
+}
+/* the leaderboard card: the left column on desktop, in person and online */
+function lbCardHTML(){
+  const rows = boardRows(), lbShown = ui.lbAll ? rows : rows.slice(0,5);
+  return `      <section class="card lb-card" aria-labelledby="lb-h">
+        <div class="crew-head lb-top"><h2 id="lb-h">Leaderboard</h2>${resultsBtn()}</div>
+        <p class="muted lb-sub">${LB_POINTS}</p>
+        ${LB.state==='loading' ? '<p class="muted">Loading the leaderboard…</p>' : ''}${LB.state==='off' ? '<p class="muted small">The shared leaderboard can\'t be reached, so this shows games played on this device.</p>' : ''}
+        ${LB.state==='loading' ? '' : rows.length ? '<div class="lb-scroll">'+boardTable(lbShown)+'</div>' + (rows.length>5 ? `<p class="center"><button class="btn small" onclick="G.lbAll()">${ui.lbAll?'Show top 5':'Show all '+rows.length}</button></p>` : '') : LB_EMPTY}
+      </section>`;
 }
 function startScreen(){
   if(!ui.seats) ui.seats = [0,1].map(i=>({name:'', breed:i, color:i}));
@@ -5983,19 +6010,15 @@ function startScreen(){
           <button class="btn primary big start-cta" ${busy?'disabled':''} onclick="G.create()">${ON.status==='creating'?'Making a code…':'Create a game'}</button>`}
         </div></div>
       <div class="start-split">
-      <section class="card crew crew-rest crew-online" aria-label="Pick your cat">
-        <div class="field">Pick your cat</div>
-        ${breedPicker(ui.form.breed, [], 'G.formBreed')}
+      <section class="card crew crew-rest crew-online" aria-label="Your games and cat">
+        ${savedGamesHTML()}
         ${games}
+        <div class="crew-pick"><div class="field">Pick your cat</div>
+        ${breedPicker(ui.form.breed, [], 'G.formBreed')}</div>
       </section>
       LB_CARD_SLOT
       </div>`;
-  const lbCard = `      <section class="card lb-card" aria-labelledby="lb-h">
-        <div class="crew-head lb-top"><h2 id="lb-h">Leaderboard</h2>${resultsBtn()}</div>
-        <p class="muted lb-sub">${LB_POINTS}</p>
-        ${LB.state==='loading' ? '<p class="muted">Loading the leaderboard…</p>' : ''}${LB.state==='off' ? '<p class="muted small">The shared leaderboard can\'t be reached, so this shows games played on this device.</p>' : ''}
-        ${LB.state==='loading' ? '' : rows.length ? '<div class="lb-scroll">'+boardTable(lbShown)+'</div>' + (rows.length>5 ? `<p class="center"><button class="btn small" onclick="G.lbAll()">${ui.lbAll?'Show top 5':'Show all '+rows.length}</button></p>` : '') : LB_EMPTY}
-      </section>`;
+  const lbCard = lbCardHTML();
   return `<main class="start${where==='here'?' start-here':''}${where==='online'&&online?' start-online':''}">
     <div class="sea">
       <nav class="wi-nav start-top" aria-label="Game">${backLink()}<div class="wi-acts">${navAct('rules','How to play','Rules',"G.open('rules')")}${navAct('history','Lobby history','History',"G.open('history')")}${navAct('chat','Send feedback','Feedback',"G.feedback()")}</div></nav>
@@ -6144,6 +6167,8 @@ function lobbyScreen(){
   const invite = n<MAX_CATS ? `<li class="nook empty" style="--pillow:${PILLOW[n%PILLOW.length]}"><span class="nook-cat"><button class="nook-invite" data-tip="Click to copy invite link" onclick="G.copy('${esc(link)}', this, 'Invite link copied to clipboard')" aria-label="Copy the invite link for a friend"><span class="ghost" aria-hidden="true">+</span></button></span><span class="pillow" aria-hidden="true"></span><b>${ui.invitePending?'Pending':'Invite'}</b></li>` : '';
   return `<main class="start lobby">
     <nav class="wi-nav back-row lobby-top" aria-label="Game">${backLink()}${meLink()}<div class="wi-acts">${navAct('rules','How to play','Rules',"G.open('rules')")}${navAct('board','Leaderboard','Scores',"fetchBoard();G.open('board')")}${navAct('history','Lobby history','History',"G.open('history')")}${navAct('chat','Send feedback','Feedback',"G.feedback()")}</div></nav>
+    <div class="lobby-cols">
+    ${lbCardHTML()}
     <div class="corner-frame"><section class="cozy" style="--corner:url(${artSrc('lobby-corner')})">
       <div class="cozy-bar">
         <h2>The cat corner</h2><span class="cat-count">${n} ${n===1?'cat':'cats'}${n>MAX_CLASSIC?' · Big Island':''}</span>
@@ -6161,7 +6186,11 @@ function lobbyScreen(){
       ${isHost ? `<button class="btn primary big start-cta" onclick="${n>=2?'G.hostStart()':"G.open('need2')"}">${n>=2?`Start with ${n} cats`:'Start game'}</button>`
         : `<button class="btn primary big start-cta ready-cta${mySeat&&mySeat.ready?' on':''}" aria-pressed="${!!(mySeat&&mySeat.ready)}" onclick="G.ready()">${mySeat&&mySeat.ready?'✓ Ready · tap to undo':'Ready'}</button>`}
     </div></div>
+    <section class="card crew crew-rest lobby-games" aria-label="Your games">
+      ${savedGamesHTML()}${myGamesList(false, L.code) || '<div class="my-games saved-games"><h3>Your online games</h3><p class="muted">Your other online games show here.</p></div>'}
+    </section>
     <div class="chat-slot" id="chat-slot"></div>
+    </div>
     ${creditHTML()}
   </main>`;
 }
