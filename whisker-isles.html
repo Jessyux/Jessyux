@@ -1257,10 +1257,6 @@ body{overflow-x:clip}
 /* the lobby bar: back to JessyUX on the left, the logo in the middle, the actions on the right */
 .wi-nav.lobby-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%;box-sizing:border-box}
 .lobby-top > .wi-back{justify-self:start}
-.lobby-back-row{display:flex;justify-content:center;margin:4px auto 14px}
-.lobby-back{font:inherit;font-weight:900;font-size:.9rem;cursor:pointer}
-.start .lobby-back-row .lobby-back{padding:0 14px 0 10px}
-.start .lobby-back-row .lobby-back span{display:inline!important}
 .lobby-top > .wi-me{justify-self:center;display:flex}
 .lobby-top > .wi-acts{justify-self:end}
 /* on a wide screen the bar spans like the home screen's, so the logo sits in the true middle with room for the full labels */
@@ -1554,6 +1550,7 @@ button.code-chip{font:inherit;cursor:pointer}
 .start-cta::after,.online-cta::after{content:"";position:absolute;pointer-events:none;width:28px;height:28px}
 .start-cta::after{right:-12px;top:-10px;background:var(--star) 0 0/14px 14px no-repeat,var(--star) 15px 13px/10px 10px no-repeat}
 .btn.online-cta{background:var(--peach)}
+.btn.back-cta{background:var(--butter)}
 .online-cta::after{left:-12px;bottom:-8px;background:var(--heart) 0 0/13px 13px no-repeat,var(--star) 14px 14px/10px 10px no-repeat}
 
 /* ---- the start panel: a lilac quilt; saved games are butter ribbons with a paw ---- */
@@ -6172,7 +6169,6 @@ function lobbyScreen(){
   const invite = n<MAX_CATS ? `<li class="nook empty" style="--pillow:${PILLOW[n%PILLOW.length]}"><span class="nook-cat"><button class="nook-invite" data-tip="Click to copy invite link" onclick="G.copy('${esc(link)}', this, 'Invite link copied to clipboard')" aria-label="Copy the invite link for a friend"><span class="ghost" aria-hidden="true">+</span></button></span><span class="pillow" aria-hidden="true"></span><b>${ui.invitePending?'Pending':'Invite'}</b></li>` : '';
   return `<main class="start lobby">
     <nav class="wi-nav back-row lobby-top" aria-label="Game">${backLink()}${meLink()}<div class="wi-acts">${navAct('rules','How to play','Rules',"G.open('rules')")}${navAct('board','Leaderboard','Scores',"fetchBoard();G.open('board')")}${navAct('history','Lobby history','History',"G.open('history')")}${navAct('chat','Send feedback','Feedback',"G.feedback()")}</div></nav>
-    <div class="lobby-back-row"><button class="wi-back lobby-back" onclick="G.backToJoin()" aria-label="Back to create or join a game. You can come back to this game from Your online games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Create or join a game</span></button></div>
     <div class="lobby-cols">
     ${lbCardHTML()}
     <div class="corner-frame"><section class="cozy" style="--corner:url(${artSrc('lobby-corner')})">
@@ -6187,8 +6183,8 @@ function lobbyScreen(){
       <button class="room-prop${isHost?'':' locked'}" onclick="G.lobbyToPerson()" aria-label="${isHost?'Leave this lobby and play in person instead':'Only the host can change the game type'}"><img src="${artSrc('table-game')}" alt=""><span class="prop-tag" aria-hidden="true">${isHost?'Play in person':'Host picks'}</span></button>
       <ul class="nooks ring" aria-label="Cats in the lobby">${cats}${ghosts}${invite}</ul>
     </section>
-    <div class="corner-go${isHost && n<2 ? ' solo' : ''}">
-      ${isHost && n<2 ? '' : `<button class="btn big online-cta" onclick="G.toStart()">Leave</button>`}
+    <div class="corner-go">
+      <button class="btn big online-cta back-cta" onclick="G.backToJoin()" aria-label="Back to create or join a game. You can come back to this game from Your online games">Back</button>
       ${isHost ? `<button class="btn primary big start-cta" onclick="${n>=2?'G.hostStart()':"G.open('need2')"}">${n>=2?`Start with ${n} cats`:'Start game'}</button>`
         : `<button class="btn primary big start-cta ready-cta${mySeat&&mySeat.ready?' on':''}" aria-pressed="${!!(mySeat&&mySeat.ready)}" onclick="G.ready()">${mySeat&&mySeat.ready?'✓ Ready · tap to undo':'Ready'}</button>`}
     </div></div>
