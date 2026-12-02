@@ -1257,6 +1257,10 @@ body{overflow-x:clip}
 /* the lobby bar: back to JessyUX on the left, the logo in the middle, the actions on the right */
 .wi-nav.lobby-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%;box-sizing:border-box}
 .lobby-top > .wi-back{justify-self:start}
+.lobby-back-row{display:flex;justify-content:center;margin:4px auto 14px}
+.lobby-back{font:inherit;font-weight:900;font-size:.9rem;cursor:pointer}
+.start .lobby-back-row .lobby-back{padding:0 14px 0 10px}
+.start .lobby-back-row .lobby-back span{display:inline!important}
 .lobby-top > .wi-me{justify-self:center;display:flex}
 .lobby-top > .wi-acts{justify-self:end}
 /* on a wide screen the bar spans like the home screen's, so the logo sits in the true middle with room for the full labels */
@@ -6168,6 +6172,7 @@ function lobbyScreen(){
   const invite = n<MAX_CATS ? `<li class="nook empty" style="--pillow:${PILLOW[n%PILLOW.length]}"><span class="nook-cat"><button class="nook-invite" data-tip="Click to copy invite link" onclick="G.copy('${esc(link)}', this, 'Invite link copied to clipboard')" aria-label="Copy the invite link for a friend"><span class="ghost" aria-hidden="true">+</span></button></span><span class="pillow" aria-hidden="true"></span><b>${ui.invitePending?'Pending':'Invite'}</b></li>` : '';
   return `<main class="start lobby">
     <nav class="wi-nav back-row lobby-top" aria-label="Game">${backLink()}${meLink()}<div class="wi-acts">${navAct('rules','How to play','Rules',"G.open('rules')")}${navAct('board','Leaderboard','Scores',"fetchBoard();G.open('board')")}${navAct('history','Lobby history','History',"G.open('history')")}${navAct('chat','Send feedback','Feedback',"G.feedback()")}</div></nav>
+    <div class="lobby-back-row"><button class="wi-back lobby-back" onclick="G.backToJoin()" aria-label="Back to create or join a game. You can come back to this game from Your online games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Create or join a game</span></button></div>
     <div class="lobby-cols">
     ${lbCardHTML()}
     <div class="corner-frame"><section class="cozy" style="--corner:url(${artSrc('lobby-corner')})">
@@ -6258,6 +6263,8 @@ const G = {
     const seats = S && !online ? S.players.map(p=>({name:p.name, breed:p.breed, color:p.color, tint:p.tint?JSON.parse(JSON.stringify(p.tint)):undefined})) : null;
     G.toStart(); if(seats) ui.seats = seats; ui.where = online ? 'online' : 'here'; ui.startErr = null; ui.badSeat = null; render();
   },
+  /* online lobby: back to the create / join code screen; the game stays in Your online games */
+  backToJoin(){ ui.where = 'online'; G.toStart(); const h = document.querySelector('#on-h'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } },
   toStart(){
     fetchBoard();
     if(S && S.online) leaveOnline(); else if(S) save();
