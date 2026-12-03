@@ -1,0 +1,21 @@
+{
+  // DRAFT: the Loafboard video service (video-service/Dockerfile) as a Cloudflare Container.
+  // Needs the Workers Paid plan. Not connected to Workers Builds yet; first deploy by hand:
+  //   npx --yes wrangler@4 secret put SERVICE_TOKEN -c wrangler.video.jsonc
+  //   npx --yes wrangler@4 deploy -c wrangler.video.jsonc
+  "name": "loafboard-video",
+  "main": "worker/loafboard-video.mjs",
+  "compatibility_date": "2026-11-09",
+  "workers_dev": false,
+  "containers": [
+    {
+      "class_name": "VideoService",
+      "image": "./video-service/Dockerfile",
+      "max_instances": 3,
+      // yt-dlp + ffmpeg need real CPU and the video lands on disk; 1 vCPU and 3 GiB is the smallest custom size
+      "instance_type": { "vcpu": 1, "memory_mib": 3072, "disk_mb": 4000 }
+    }
+  ],
+  "durable_objects": { "bindings": [ { "name": "VIDEO", "class_name": "VideoService" } ] },
+  "migrations": [ { "tag": "v1", "new_sqlite_classes": ["VideoService"] } ]
+}
