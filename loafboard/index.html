@@ -2612,6 +2612,23 @@ function renderEdFrames(){
   </div><div class="sh-foot"><button type="button" class="ghost" data-ed-back>Back</button></div>`;
     return;
   }
+  /* Real links: show the video's real frames (YouTube gives 4 plus the cover). Sample content keeps the mock scrubber */
+  if (ed.real === undefined && !ed.sample){
+    const my = ed; ed.real = null;
+    sheet.innerHTML = head('dlg-guide', 'Pick a frame', ed.kind === 'guide' ? `Step ${ed.cur + 1}` : '') + `<div class="sh-body"><div class="loading"><img class="knead-still" style="display:block" src="${CAT('art-kneading')}" alt=""><h3>Sniffing…</h3></div></div><div class="sh-foot"><button type="button" class="ghost" data-ed-back>Back</button></div>`;
+    Unfurl.get(ed.url || '').then(r => { if (ed !== my) return; ed.real = r && r.ok && r.images?.length ? r : false; if (ed.view === 'frames') renderEdFrames(); });
+    return;
+  }
+  if (ed.real === null) return;
+  if (ed.real){
+    const r = ed.real, it0 = edItems()[ed.cur];
+    sheet.innerHTML = head('dlg-guide', 'Pick a frame', ed.kind === 'guide' ? `Step ${ed.cur + 1}` : '') + `<div class="sh-body">
+    <div class="frames">${r.images.map((f, i) => `<button type="button" class="frame" data-rf="${i}" aria-label="${f.t != null ? 'Frame at ' + fmt(f.t) : 'Cover'}"><span class="thumb"><img src="${esc(imgShow(f.src))}" alt="" loading="lazy">${f.t != null ? `<span class="ts">${fmt(f.t)}</span>` : ''}</span><span class="fc">${f.t != null ? fmt(f.t) : 'Cover'}</span></button>`).join('')}</div>
+    <p class="sc-hint">${r.source === 'YouTube' ? 'YouTube shares a few real frames. For any other moment, set the time and the step links straight to it.' : 'These are the pictures this link shares.'}</p>
+    ${isVideo(r.source) ? `<div class="field"><label for="edTime">Link to a time</label><div class="urlrow"><input id="edTime" inputmode="numeric" placeholder="1:25" value="${it0 && it0.t != null ? fmt(it0.t) : ''}" autocomplete="off"><button type="button" class="secondary" data-ed-rtime>Set time</button></div><p class="ed-err" id="edErr" role="alert" hidden></p></div>` : ''}
+  </div><div class="sh-foot"><button type="button" class="ghost" data-ed-back>Back</button></div>`;
+    return;
+  }
   const it = edItems()[ed.cur], step = edDur() / 40, tw = edTW();
   const t0 = it && it.t != null ? clamp(it.t, 0, edDur()) : 0;
   sheet.innerHTML = head('dlg-guide', 'Pick a frame', ed.kind === 'guide' ? `Step ${ed.cur + 1}` : '') + `<div class="sh-body">
@@ -2664,6 +2681,14 @@ sheet.addEventListener('click', e => {
   if (q('[data-ed-back]')){ if (ed.view === 'frames'){ ed.view = 'source'; renderEdSource(); } else { ed.view = 'main'; renderEd(); } return; }
   const fi = q('[data-fi]');
   if (fi){ const f = edFrames()[+fi.dataset.fi]; edSetImage(f.src, isVideo(ed.source) ? { t:f.t, href:f.href } : null); return; }
+  const rf = q('[data-rf]');
+  if (rf){ const f = ed.real.images[+rf.dataset.rf], my = ed; keepImg(f.src, 640).then(src => { if (ed === my) edSetImage(src, { t:f.t ?? null, href:linkAt(ed.url, ed.source, f.t) }); }); return; }
+  if (q('[data-ed-rtime]')){
+    const t = parseTime($('#edTime').value);
+    if (t == null){ edError('Use a time like 1:25'); return; }
+    if (ed.real.duration && t > ed.real.duration){ edError(`This video is ${fmt(ed.real.duration)} long`); return; }
+    Object.assign(edItems()[ed.cur], { t, href:linkAt(ed.url, ed.source, t) }); ed.view = 'main'; renderEd(); notify('Time set'); return;
+  }
   if (q('[data-ed-time]')){
     const t = parseTime($('#edTime').value);
     if (t == null){ edError('Use a time like 1:25'); return; }
