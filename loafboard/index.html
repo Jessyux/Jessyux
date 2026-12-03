@@ -1,5 +1,8 @@
 <title>Loafboard</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EE">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=Patrick+Hand&family=Gochi+Hand&family=Caveat:wght@500;700&family=Baloo+2:wght@500;700&family=Comfortaa:wght@500;700&family=Sniglet:wght@400;800&family=Short+Stack&display=swap">
@@ -81,6 +84,7 @@ h1,h2,h3,.display{font-family:var(--display);font-weight:800;letter-spacing:-.02
   background-image:radial-gradient(circle, var(--dot) calc(1.4px * var(--zs,1)), transparent calc(1.7px * var(--zs,1)));background-size:24px 24px}
 .viewport::after{content:"";position:absolute;inset:0;background-image:var(--grain);pointer-events:none;opacity:.55;mix-blend-mode:multiply}
 .viewport.panning{cursor:grabbing}
+@media (hover:hover) and (pointer:fine){.viewport{cursor:default}.viewport.pankey{cursor:grab}.viewport.pankey.panning{cursor:grabbing}}
 .world{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-select:none;z-index:1}
 
 /* Floating dock */
@@ -333,6 +337,26 @@ a.ts::after{content:"";position:absolute;inset:-8px}
 .type b{display:block;font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:17px}
 .type span{display:block;font-size:13px;color:var(--cinnamon);line-height:1.45;margin-top:2px}
 .type[aria-pressed="true"]{border:2px solid var(--ink);background:var(--acc-soft);padding:13.5px}
+/* Link import: live preview under the link field, paste button, fail state */
+.urlrow .upaste{min-height:36px;padding:0 12px;font-size:13px;flex:none}
+.urlprev:empty{display:none}
+.up-card,.up-load,.up-err{display:flex;align-items:center;gap:12px;background:var(--cream);border:var(--line);border-radius:var(--r-sm);padding:8px;margin-top:10px;font-size:13px;color:var(--cinnamon)}
+.up-card img,.up-card .up-ph{width:72px;height:54px;border-radius:10px;object-fit:cover;flex:none;background:var(--almond);display:grid;place-items:center}
+.up-card div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.up-card b{color:var(--ink);font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.up-card em{font-style:normal;font-weight:600;color:var(--ink);background:var(--butter);border-radius:999px;padding:1px 8px;align-self:flex-start;font-size:12px}
+.up-load img,.up-err img{width:44px;height:44px;object-fit:contain;flex:none}
+.types.three{grid-template-columns:repeat(3,1fr)}
+.types.three .type{grid-template-columns:1fr;justify-items:start;align-content:start;gap:8px;padding:12px}
+.types.three .type img{width:44px;height:44px}
+.loading.fail p{margin:0;max-width:36ch;color:var(--cinnamon);line-height:1.5}
+.loading.fail .bag{width:140px;height:140px;object-fit:contain}
+.thumb .playb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(250,245,238,.92);border:1.5px solid var(--ink);display:grid;place-items:center;pointer-events:none}
+.thumb .playb .ico{width:20px;height:20px;margin-left:2px}
+.viewer .vembed{width:min(860px,calc(100vw - 56px),calc((100vh - 170px) * var(--ar,1.78)));aspect-ratio:var(--ar,1.78);border-radius:var(--r-sm);overflow:hidden;background:var(--almond)}
+.viewer .vembed.tall{aspect-ratio:auto;height:min(calc(100vh - 170px),760px);width:min(440px,calc(100vw - 56px))}
+.viewer .vembed iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:820px){.types.three{grid-template-columns:1fr}.types.three .type{grid-template-columns:44px 1fr;align-items:center}}
 .note-sm{font-size:12px;color:var(--cinnamon);line-height:1.5;border-radius:var(--r-sm);padding:10px 12px;border:1.5px dashed var(--stitch)}
 
 .loading{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0 8px;text-align:center}
@@ -973,7 +997,7 @@ body:not(.show-lbl) .seltb button,body:not(.show-lbl) .seltb a{padding:0 10px;mi
   </symbol>
 </svg>
 
-<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Image"><div class="vin"><button type="button" class="vclose" data-vclose aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button><img id="vimg" alt=""><div class="vtext" id="vtext" hidden></div><div class="vnav" id="vnav" hidden><button type="button" class="secondary vstep" id="vprev" aria-label="Previous step"><svg class="ico"><use href="#i-chev"/></svg></button><button type="button" class="vby" id="vby"></button><button type="button" class="secondary vstep" id="vnext" aria-label="Next step"><svg class="ico"><use href="#i-chev"/></svg></button></div><div class="vbar"><span class="vcap" id="vcap"></span><span class="vact"><button type="button" class="secondary" id="vedit"><svg class="ico"><use href="#i-edit"/></svg>Edit</button><a class="primary" id="vgo" target="_blank" rel="noopener"></a></span></div></div></div>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Image"><div class="vin"><button type="button" class="vclose" data-vclose aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button><img id="vimg" alt=""><div class="vembed" id="vembed" hidden></div><div class="vtext" id="vtext" hidden></div><div class="vnav" id="vnav" hidden><button type="button" class="secondary vstep" id="vprev" aria-label="Previous step"><svg class="ico"><use href="#i-chev"/></svg></button><button type="button" class="vby" id="vby"></button><button type="button" class="secondary vstep" id="vnext" aria-label="Next step"><svg class="ico"><use href="#i-chev"/></svg></button></div><div class="vbar"><span class="vcap" id="vcap"></span><span class="vact"><button type="button" class="secondary" id="vedit"><svg class="ico"><use href="#i-edit"/></svg>Edit</button><a class="primary" id="vgo" target="_blank" rel="noopener"></a></span></div></div></div>
 <div class="scrim" id="scrim" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="snack" id="snack" role="status"></div>
 <section class="home" id="home" aria-label="My Trays" hidden></section>
@@ -1094,25 +1118,92 @@ const VIS = [
   {key:/nail|mani|beauty/i, title:'Spring nail inspo', author:'@polishpetals', caps:['Cloud French tips','Strawberry milk','Daisy accents','Chrome taro','Pastel checker','Heart outline','Sky gradient','Tiny bows','Matcha swirl','Peach glaze','Star sprinkle','Butter yolk']},
 ];
 
-/* ---------- Extractor (MOCK) ----------
-   Real pipeline (phase 2), same return shape:
-   video: yt-dlp download -> ffmpeg scene-change frames (+ dedupe) -> transcript (captions or Whisper)
-          -> Claude drafts steps from transcript, each anchored to a timestamp -> nearest frame per step.
-   web/Pinterest: fetch page -> images + text -> Claude drafts steps with a quote each (text-fragment link). */
+/* ---------- Link import ----------
+   The Loafboard Worker reads each link: GET /api/unfurl (worker/loaf-unfurl.mjs) returns title,
+   author, picture, embed, images and steps (video chapters or a recipe/how-to card). Pictures that
+   expire (TikTok, Instagram) or that sites won't share are copied into the pin through /api/img.
+   Off loaf.jessyux.com (the claude.ai prototype) it tries the live API, then falls back to samples.
+   Still mock: frame-by-frame video scenes and transcripts (needs yt-dlp/ffmpeg, phase 2). */
+const LIVE = /(^|\.)jessyux\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const API = LIVE ? '' : 'https://loaf.jessyux.com';
+const Unfurl = {
+  memo: new Map(),
+  get(url){
+    const k = url.trim();
+    if (!this.memo.has(k)) this.memo.set(k, this.load(k).then(r => { if (!r.ok) setTimeout(() => this.memo.delete(k), 4000); return r; }));
+    return this.memo.get(k);
+  },
+  async load(url){
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
+    try {
+      const r = await fetch(`${API}/api/unfurl?url=${encodeURIComponent(url)}`, { signal:ctl.signal });
+      const j = await r.json(); return j && typeof j === 'object' ? j : { ok:false, error:'upstream', url };
+    } catch(e){ return { ok:false, error: e.name === 'AbortError' ? 'timeout' : 'offline', url, offline:true }; }
+    finally { clearTimeout(t); }
+  }
+};
+const firstUrl = t => { const s = String(t || '').trim(), m = s.match(/https?:\/\/[^\s<>"']+/i); return m ? m[0].replace(/[),.;!?]+$/, '') : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(s) ? 'https://' + s : ''; };
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch(e){ return 'Link'; } };
+const STABLE_IMG = /^https:\/\/([\w-]+\.)*(ytimg\.com|pinimg\.com)\//;
+const imgProxy = u => /^https:/.test(u || '') ? `${API}/api/img?u=${encodeURIComponent(u)}` : (u || '');
+const imgShow = u => STABLE_IMG.test(u || '') ? u : imgProxy(u);
+/* Keep a small copy of a picture in the pin so expiring links keep showing; stable CDNs keep their link */
+async function keepImg(u, max = 640){
+  if (!u || !/^https:/.test(u) || STABLE_IMG.test(u)) return u || '';
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+  try {
+    const r = await fetch(imgProxy(u), { signal:ctl.signal }); if (!r.ok) throw new Error(r.status);
+    const bm = await createImageBitmap(await r.blob()), k = Math.min(1, max / Math.max(bm.width, bm.height));
+    const c = Object.assign(document.createElement('canvas'), { width:Math.max(1, Math.round(bm.width * k)), height:Math.max(1, Math.round(bm.height * k)) });
+    c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); bm.close?.();
+    return c.toDataURL('image/jpeg', .8);
+  } catch(e){ return imgProxy(u); }
+  finally { clearTimeout(t); }
+}
+/* Stand-in picture for links with nothing to show: source glyph on almond, site name below */
+function linkArt(src, label){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><rect width="320" height="240" fill="#F3EAE0"/><circle cx="160" cy="100" r="56" fill="#FAF5EE" stroke="#433024" stroke-width="2"/><g transform="translate(124 64) scale(3)" stroke="#433024" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">${SRC_ICO[src] || SRC_ICO.Link}</g><text x="160" y="200" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="19" fill="#433024">${esc(String(label || '').slice(0, 28))}</text></svg>`;
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+const LINK_FAIL = { bad_url:"That doesn't look like a link.", blocked:"Loafboard can't open private or local addresses.", not_found:'That page is gone or hidden.', private:'This post is private or not shareable.', timeout:'The site took too long to answer.', too_big:'That page is too big to read.', unsupported:"Loafboard can't read this kind of file yet.", offline:'No connection right now.', rate_limited:'Lots of links at once. Try again in a minute.', upstream:'The site turned Loafboard away.' };
+const failMsg = r => LINK_FAIL[r?.error] || LINK_FAIL.upstream;
+/* Already on this Tray? Link pins and guides match on the link, picked images on the picture */
+const dupOf = (url, mode) => board().pins.find(p => p.data && p.data.url === url && (mode === 'instructional' ? p.kind === 'guide' : p.data.link));
 const Extractor = {
   stages(mode, src){
     const v = isVideo(src);
+    if (mode === 'link') return ['Fetching link', 'Reading details', 'Saving picture'];
     return mode === 'instructional'
-      ? [v ? 'Fetching video' : 'Fetching page', v ? 'Reading transcript' : 'Reading steps', v ? 'Matching frames' : 'Collecting photos', 'Drafting guide']
+      ? [v ? 'Fetching video' : 'Fetching page', v ? 'Reading chapters' : 'Reading steps', 'Saving pictures', 'Drafting guide']
       : [v ? 'Fetching video' : 'Fetching page', v ? 'Spotting scenes' : 'Finding images', 'Removing repeats', 'Building sheet'];
   },
-  async extract({url, mode}, onStage){
-    const st = this.stages(mode, detectSource(url));
-    for (let i = 0; i < st.length; i++){ onStage?.(i); await sleep(650); }
-    onStage?.(st.length);
-    return mockResult(url, mode);
+  async extract({url, mode, sample}, onStage){
+    const n = this.stages(mode, detectSource(url)).length; let i = 0; onStage?.(0);
+    const tick = setInterval(() => { if (i < n - 2) onStage?.(++i); }, 650);
+    const raw = sample ? null : await Unfurl.get(url);
+    clearInterval(tick);
+    if (sample || (raw.offline && !LIVE)){ // samples, or the claude.ai prototype can't reach the live API
+      for (; i < n; i++){ onStage?.(i); await sleep(300); }
+      onStage?.(n);
+      const m = mockResult(url, mode === 'link' ? 'visual' : mode);
+      return { ...m, ok:true, sample:true, mode, embed:null };
+    }
+    if (!raw.ok){ onStage?.(n); return raw; }
+    onStage?.(n - 1);
+    const res = await shapeLink(raw, mode); onStage?.(n); return res;
   }
 };
+async function shapeLink(r, mode){
+  const cover = r.thumb ? await keepImg(r.thumb, 720) : linkArt(r.source, hostOf(r.url));
+  const out = { ok:true, mode, url:r.url, source:r.source, title:r.title || hostOf(r.url), author:r.author || r.site || '', duration:r.duration, portrait:!!r.portrait, embed:r.embed || null, note:r.note, cover, hasPic:!!r.thumb };
+  if (mode === 'instructional'){
+    const pics = await Promise.all(r.steps.map(s => s.image ? keepImg(s.image, 480) : ''));
+    out.steps = r.steps.map((s, i) => ({ n:i + 1, t:s.t ?? null, text:s.text, frame:pics[i] || null, href:s.href || linkAt(r.url, r.source, s.t, s.text) }));
+    if (out.steps.length && r.thumb && !out.steps.some(s => s.frame)) out.steps[0].frame = cover;
+  }
+  if (mode === 'visual') out.frames = r.images.map(f => ({ id:uid(), t:f.t ?? null, caption:f.caption || '', src:imgShow(f.src), raw:f.src, href:linkAt(r.url, r.source, f.t) }));
+  return out;
+}
 function mockResult(url, mode){
   const src = detectSource(url) || 'Website', seed = hash(url), portrait = ['TikTok','Instagram','Pinterest'].includes(src), video = isVideo(src);
   if (mode === 'instructional'){
@@ -1129,7 +1220,7 @@ function mockResult(url, mode){
 const Store = {
   key:'loafboard.v2',
   load(){ try { return JSON.parse(localStorage.getItem(this.key)) || JSON.parse(localStorage.getItem('loafboard.v1')); } catch(e){ return null; } },
-  save(s){ try { localStorage.setItem(this.key, JSON.stringify(s)); } catch(e){} }
+  save(s){ try { localStorage.setItem(this.key, JSON.stringify(s)); } catch(e){ if (/quota/i.test(e.name + e.message) && Date.now() - (this.warned || 0) > 60000){ this.warned = Date.now(); notify('Storage full', 'art-paper-bag'); } } }
 };
 let saveT, hT; const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(() => Store.save(state), 250); clearTimeout(hT); hT = setTimeout(() => hSnap(), 300); };
 /* LB-12: per-Tray undo/redo history (snapshots of the pins) */
@@ -1239,7 +1330,7 @@ const collapsedH = t => Math.round(Math.max(64, tSize(t.data.style) * 1.15 + 40)
 function pinInner(p){
   const d = p.data;
   switch (p.kind){
-    case 'image': return `${pinTop(p, PUSHPINS[hash(p.id) % PUSHPINS.length])}<div class="thumb"><img src="${d.src}" alt="" draggable="false"></div>
+    case 'image': return `${pinTop(p, PUSHPINS[hash(p.id) % PUSHPINS.length])}<div class="thumb"><img src="${esc(d.src)}" alt="" draggable="false">${d.embed && isVideo(d.source) ? `<span class="playb" aria-hidden="true">${ico('play')}</span>` : ''}</div>
       <div class="cap" data-edit="caption" spellcheck="false">${esc(d.caption)}</div>
       ${d.href ? `<div class="meta"><a class="srcchip ic" href="${esc(d.href)}" target="_blank" rel="noopener" aria-label="Open on ${esc(d.source)}" title="${esc(d.source)}">${srcIco(d.source)}${d.t!=null?`<span>${fmt(d.t)}</span>`:''}</a></div>` : ''}`;
     case 'step': return `${pinTop(p, 'tape')}
@@ -1574,8 +1665,10 @@ viewport.addEventListener('pointerdown', e => {
       if (editing) return;
     }
   } else {
-    if (!(e.shiftKey || e.metaKey)) select([]);
-    if (e.shiftKey){ startMarq(pt, true); e.preventDefault(); return; }
+    const mouse = e.pointerType === 'mouse', panKey = e.ctrlKey || e.metaKey || e.button === 1;
+    if (!(e.shiftKey || (mouse && panKey))) select([]);
+    /* Desktop: drag on empty Board draws a selection box (Shift adds); Ctrl/Cmd-drag or middle button pans */
+    if (e.shiftKey || (mouse && e.button === 0 && !panKey)){ startMarq(pt, true); e.preventDefault(); return; }
     gesture = { type:'pan', sx:pt.x, sy:pt.y, vx:view.x, vy:view.y }; viewport.classList.add('panning');
     lp = setTimeout(() => { if (gesture?.type === 'pan' && pointers.size === 1){ view.x = gesture.vx; view.y = gesture.vy; applyView(); startMarq(pt, false); } }, 420);
   }
@@ -1634,6 +1727,9 @@ viewport.addEventListener('wheel', e => {
   else { view.x -= e.deltaX; view.y -= e.deltaY; applyView(); board().view = { ...view }; saveSoon(); }
 }, { passive:false });
 
+/* Ctrl/Cmd held: show the grab hand so Ctrl-drag reads as "move around" */
+['keydown','keyup'].forEach(t => window.addEventListener(t, e => viewport.classList.toggle('pankey', e.ctrlKey || e.metaKey)));
+window.addEventListener('blur', () => viewport.classList.remove('pankey'));
 /* Hold on the board (or Shift-drag) to draw a selection box */
 function startMarq(pt, quiet){
   clearTimeout(lp); viewport.classList.remove('panning'); viewport.classList.add('holding');
@@ -1646,8 +1742,9 @@ function moveMarq(pt){
   const g = gesture, x0 = Math.min(g.sx, pt.x), y0 = Math.min(g.sy, pt.y), x1 = Math.max(g.sx, pt.x), y1 = Math.max(g.sy, pt.y);
   Object.assign(g.box.style, { left:x0 + 'px', top:y0 + 'px', width:(x1 - x0) + 'px', height:(y1 - y0) + 'px' });
   const vr = viewport.getBoundingClientRect(), hid = hiddenIds(), n = new Set(g.base);
-  board().pins.forEach(p => { if (p.kind === 'toast' || p.kind === 'topping' || hid.has(p.id)) return; const r = elOf(p.id)?.getBoundingClientRect(); if (!r) return;
-    const l = r.left - vr.left, t = r.top - vr.top; if (l < x1 && l + r.width > x0 && t < y1 && t + r.height > y0) n.add(p.id); });
+  board().pins.forEach(p => { if (hid.has(p.id)) return; const r = elOf(p.id)?.getBoundingClientRect(); if (!r) return;
+    const l = r.left - vr.left, t = r.top - vr.top;
+    if (p.kind === 'toast' ? (l >= x0 && l + r.width <= x1 && t >= y0 && t + r.height <= y1) : (l < x1 && l + r.width > x0 && t < y1 && t + r.height > y0)) n.add(p.id); });
   select(n);
 }
 /* Tap an image Pin to see it big, with a link back to its source */
@@ -1665,6 +1762,10 @@ function openViewer(p, i){
   const d = viewOf(p, i), v = $('#viewer'), vid = isVideo(d.source);
   if (d.src) $('#vimg').src = d.src; $('#vimg').alt = d.caption || ''; $('#vimg').hidden = !d.src; $('#vtext').hidden = !!d.src; $('#vtext').textContent = d.src ? '' : (d.caption || '');
   $('#vcap').innerHTML = `${srcIco(d.source)}${esc(d.src ? (d.caption || '') : (d.caption || '').replace(/^(Step \d+)\. [\s\S]*/, '$1'))}`;
+  const ve = $('#vembed'), emb = d.embed?.src && /^https:\/\//.test(d.embed.src);
+  ve.hidden = !emb; ve.classList.toggle('tall', !!d.embed?.tall); ve.style.setProperty('--ar', d.embed?.ratio || 16/9);
+  ve.innerHTML = emb ? `<iframe src="${esc(d.embed.src)}" title="${esc(d.caption || d.source)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>` : '';
+  if (emb){ $('#vimg').hidden = true; $('#vtext').hidden = true; }
   const go = $('#vgo'); go.hidden = !d.href; go.href = d.href || '#'; go.innerHTML = `${ico(vid ? 'play' : 'out')}${vid ? `Watch on ${esc(d.source)}${d.t != null ? ' at ' + fmt(d.t) : ''}` : `Open on ${esc(d.source === 'Website' ? 'site' : d.source)}`}`;
   const gd = p.kind === 'guide' ? p.data : null, n = gd ? gd.steps.length : 0, k = +i || 0;
   $('#vnav').hidden = !gd; $('#vimg').classList.toggle('vtap', !!gd);
@@ -1680,7 +1781,7 @@ $('#vimg').addEventListener('click', () => { if (Date.now() - (+$('#vimg').datas
 let vsw = null; const vim = $('#vimg');
 vim.addEventListener('touchstart', e => { vsw = { x:e.touches[0].clientX, y:e.touches[0].clientY }; }, { passive:true });
 vim.addEventListener('touchend', e => { if (!vsw) return; const t = e.changedTouches[0], dx = t.clientX - vsw.x, dy = t.clientY - vsw.y; vsw = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5){ vsw = null; vim.dataset.sw = Date.now(); vStep(dx < 0 ? 1 : -1); } }, { passive:true });
-function closeViewer(){ $('#viewer').hidden = true; }
+function closeViewer(){ $('#viewer').hidden = true; $('#vembed').innerHTML = ''; }
 mason.addEventListener('click', e => { if (e.target.closest('a') || e.shiftKey || e.metaKey || e.ctrlKey || sel.size > 1 || Date.now() - mlpAt < 600) return; const th = e.target.closest('.k-image .thumb, .k-guide .thumb, .k-step .thumb'); if (!th) return; const p = pinById(th.closest('[data-mid]').dataset.mid); if (p) openViewer(p, th.dataset.zi); });
 $('#viewer').addEventListener('click', e => { if (e.target.closest('[data-vclose]') || e.target.id === 'viewer') closeViewer(); });
 document.addEventListener('keydown', e => { if ($('#viewer').hidden) return; if (e.key === 'Escape') closeViewer(); else if (e.key === 'ArrowRight') vStep(1); else if (e.key === 'ArrowLeft') vStep(-1); });
@@ -1889,11 +1990,12 @@ const SAMPLES = [
   ['Instagram', 'https://www.instagram.com/reel/crochet-amigurumi-cat', 'instructional'],
 ];
 const srcBadge = src => src ? `<span class="srcchip ic" title="${src}" aria-label="${src}">${srcIco(src)}</span>` : '';
-function openAdd(how){
+function openAdd(how, url){
   closePops();
-  flow = { url:'', mode:'instructional', modeTouched:false, tab:how === 'photo' ? 'photo' : 'link', photos:[], caption:'', tape:'butter', sticker:false };
+  flow = { url:'', mode:'link', modeTouched:false, sample:false, tab:how === 'photo' ? 'photo' : 'link', photos:[], caption:'', tape:'butter', sticker:false };
   renderAddInput(); scrim.hidden = false;
-  if (how === 'sample'){ const [, u, m] = SAMPLES[0]; $('#url').value = u; setUrl(u); flow.mode = m; syncMode(); }
+  if (how === 'sample'){ const [, u, m] = SAMPLES[0]; $('#url').value = u; setUrl(u); flow.sample = true; flow.mode = m; syncMode(); }
+  if (url){ $('#url').value = url; setUrl(url); }
   setTimeout(() => $('#url')?.focus(), 30);
 }
 const addTabs = () => `<div class="addtabs" role="tablist" aria-label="Pin source">${[['link','Link','out'],['photo','Photo','image']].map(([k, l, i]) => `<button type="button" role="tab" data-addtab="${k}" aria-selected="${flow.tab === k}">${ico(i)}<span>${l}</span></button>`).join('')}</div>`;
@@ -1989,41 +2091,65 @@ function renderAddInput(){
   sheet.innerHTML = head('dlg-add', 'New pin', `Into ${esc(board().name)}`) + `
   <div class="sh-body">${addTabs()}
     <div class="field"><label for="url">Link</label>
-      <div class="urlrow"><input id="url" type="url" inputmode="url" placeholder="Paste a link" value="${esc(flow.url)}" autocomplete="off"><span id="srcOut">${srcBadge(src)}</span></div>
-      <div class="samples"><span>Samples</span>${SAMPLES.map(([l,u,m]) => `<button type="button" data-sample="${esc(u)}" data-smode="${m}">${l}</button>`).join('')}</div>
+      <div class="urlrow"><input id="url" type="url" inputmode="url" placeholder="Paste a link" value="${esc(flow.url)}" autocomplete="off"><span id="srcOut">${srcBadge(src)}</span>${navigator.clipboard?.readText ? `<button type="button" class="secondary upaste" id="pasteBtn">Paste</button>` : ''}</div>
+      <div class="urlprev" id="urlPrev" aria-live="polite"></div>
+      ${LIVE ? '' : `<div class="samples"><span>Samples</span>${SAMPLES.map(([l,u,m]) => `<button type="button" data-sample="${esc(u)}" data-smode="${m}">${l}</button>`).join('')}</div>`}
     </div>
     <div class="field"><span class="lbl">Pin type</span>
-      <div class="types">
-        <button type="button" class="type" data-mode="instructional" aria-pressed="${flow.mode==='instructional'}"><img src="${CAT('dlg-steps')}" alt=""><div><b>Instructional</b><span>Step guide with a frame, short description and timestamp link per step.</span></div></button>
-        <button type="button" class="type" data-mode="visual" aria-pressed="${flow.mode==='visual'}"><img src="${CAT('dlg-frames')}" alt=""><div><b>Visual</b><span>Contact sheet of every distinct frame. Pick favourites to pin.</span></div></button>
+      <div class="types three">
+        <button type="button" class="type" data-mode="link" aria-pressed="${flow.mode==='link'}"><img src="${CAT('dlg-add')}" alt=""><div><b>Link</b><span>One pin that plays or opens the original.</span></div></button>
+        <button type="button" class="type" data-mode="instructional" aria-pressed="${flow.mode==='instructional'}"><img src="${CAT('dlg-steps')}" alt=""><div><b>Instructional</b><span>Steps from video chapters or a recipe card, each linked back.</span></div></button>
+        <button type="button" class="type" data-mode="visual" aria-pressed="${flow.mode==='visual'}"><img src="${CAT('dlg-frames')}" alt=""><div><b>Visual</b><span>Pictures from the link. Pick favourites to pin.</span></div></button>
       </div>
     </div>
-    <div class="note-sm">Prototype: results are sample content. TikTok and Instagram can't open at a set time, so those links show the time to skip to.</div>
+    ${LIVE ? '' : '<div class="note-sm">Prototype: links are read by loaf.jessyux.com. Samples use sample content.</div>'}
   </div>
   <div class="sh-foot"><button type="button" class="ghost" data-close>Cancel</button><span class="spacer"></span>
-    <button type="button" class="primary" id="extractBtn" ${src?'':'disabled'}>${flow.mode==='instructional'?'Draft guide':'Find frames'}</button></div>`;
+    <button type="button" class="primary" id="extractBtn" ${src?'':'disabled'}>${modeCta()}</button></div>`;
+  previewUrl();
+}
+const modeCta = () => ({ link:'Pin link', instructional:'Draft guide', visual:'Find pictures' })[flow.mode];
+/* Live preview while typing: picture, title, author and what the link holds */
+let prevT = 0;
+function previewUrl(){
+  clearTimeout(prevT); const box = $('#urlPrev'); if (!box) return;
+  const url = flow.url;
+  if (!detectSource(url) || flow.sample){ box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="up-load"><img src="${CAT('art-kneading')}" alt=""><span>Sniffing…</span></div>`;
+  prevT = setTimeout(async () => {
+    const r = await Unfurl.get(url), b = $('#urlPrev'); if (!flow || flow.url !== url || !b) return;
+    if (!r.ok){ b.innerHTML = r.offline && !LIVE ? '' : `<div class="up-err"><img src="${CAT('art-paper-bag')}" alt=""><span>${esc(failMsg(r))}</span></div>`; return; }
+    const extra = [r.author || r.site, r.steps?.length ? `${r.steps.length} steps` : '', r.images?.length > 1 ? `${r.images.length} pictures` : ''].filter(Boolean).join(' · ');
+    b.innerHTML = `<div class="up-card">${r.thumb ? `<img src="${esc(imgShow(r.thumb))}" alt="">` : `<span class="up-ph">${srcIco(r.source)}</span>`}<div><b>${esc(r.title || hostOf(r.url))}</b><span>${esc(extra)}</span>${dupOf(r.url, flow.mode) ? '<em>Already here</em>' : ''}</div></div>`;
+    const im = b.querySelector('.up-card img'); if (im) im.onerror = () => im.replaceWith(Object.assign(document.createElement('span'), { className:'up-ph', innerHTML:srcIco(r.source) }));
+  }, 450);
 }
 function syncMode(){
   sheet.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === flow.mode)));
-  const x = $('#extractBtn'); if (x) x.textContent = flow.mode === 'instructional' ? 'Draft guide' : 'Find frames';
+  const x = $('#extractBtn'); if (x) x.textContent = modeCta();
 }
 function setUrl(v){
-  flow.url = v.trim();
+  flow.url = firstUrl(v) || v.trim();
   const src = detectSource(flow.url);
   $('#srcOut').innerHTML = srcBadge(src); $('#extractBtn').disabled = !src;
-  if (src === 'Pinterest' && !flow.modeTouched){ flow.mode = 'visual'; syncMode(); }
+  previewUrl();
 }
-sheet.addEventListener('input', e => { if (e.target.id === 'url' && flow) setUrl(e.target.value); });
+sheet.addEventListener('input', e => { if (e.target.id === 'url' && flow){ flow.sample = false; setUrl(e.target.value); } });
 sheet.addEventListener('keydown', e => { if (e.target.id === 'url' && e.key === 'Enter' && !$('#extractBtn').disabled) runExtract(); });
 sheet.addEventListener('click', e => {
   if (!flow) return;
   const tb = e.target.closest('[data-addtab]'); if (tb){ addSync(); flow.tab = tb.dataset.addtab; renderAddInput(); return; }
   if (flow.tab === 'photo'){ photoClick(e); return; }
   const s = e.target.closest('[data-sample]'), m = e.target.closest('[data-mode]');
-  if (s){ $('#url').value = s.dataset.sample; setUrl(s.dataset.sample); if (!flow.modeTouched){ flow.mode = s.dataset.smode; syncMode(); } }
-  if (m){ flow.mode = m.dataset.mode; flow.modeTouched = true; syncMode(); }
+  if (s){ flow.sample = true; $('#url').value = s.dataset.sample; setUrl(s.dataset.sample); if (!flow.modeTouched){ flow.mode = s.dataset.smode; syncMode(); } }
+  if (m){ flow.mode = m.dataset.mode; flow.modeTouched = true; syncMode(); previewUrl(); }
+  if (e.target.closest('#pasteBtn')) navigator.clipboard.readText().then(t => { const u = firstUrl(t) || t.trim(); if (!u){ notify('Nothing to paste', 'art-paper-bag'); return; } $('#url').value = u; flow.sample = false; setUrl(u); }).catch(() => notify('Paste blocked', 'art-paper-bag'));
+  if (e.target.closest('#retryBtn')){ Unfurl.memo.delete(flow.url); runExtract(); }
+  if (e.target.closest('#pinBare')){ flow.res = { url:flow.url, source:detectSource(flow.url), title:hostOf(flow.url), author:'', cover:linkArt(detectSource(flow.url), hostOf(flow.url)), embed:null, portrait:false }; pinLink(true); }
+  if (e.target.closest('#pinLinkBtn')) pinLink();
+  if (e.target.closest('#startGuide')){ const r = flow.res; r.steps = [{ n:1, t:null, text:'Add a step', frame:r.hasPic ? r.cover : null, href:r.url }]; flow.sel = [true]; pinGuide(); }
   if (e.target.closest('#extractBtn')) runExtract();
-  if (e.target.closest('[data-back]')) renderAddInput();
+  if (e.target.closest('[data-back]')){ flow.res = null; renderAddInput(); }
   const chk = e.target.closest('.res-steps input[type=checkbox]');
   if (chk){ flow.sel[+chk.dataset.i] = chk.checked; chk.closest('li').classList.toggle('off', !chk.checked); updateInstrFoot(); }
   const fr = e.target.closest('.frame');
@@ -2036,15 +2162,42 @@ sheet.addEventListener('click', e => {
 async function runExtract(){
   const src = detectSource(flow.url); if (!src) return;
   const stages = Extractor.stages(flow.mode, src);
-  sheet.innerHTML = head('dlg-add', flow.mode === 'instructional' ? 'Drafting guide' : 'Finding frames', esc(flow.url)) + `
+  sheet.innerHTML = head('dlg-add', ({ link:'Fetching link', instructional:'Drafting guide', visual:'Finding pictures' })[flow.mode], esc(flow.url)) + `
     <div class="sh-body"><div class="loading"><video class="knead" autoplay loop muted playsinline poster="${CAT('art-kneading')}" aria-hidden="true"><source src="cats/kneading-loader-384.webm" type="video/webm"><source src="cats/kneading-loader-384.mp4" type="video/mp4"></video><img class="knead-still" src="${CAT('art-kneading')}" alt="">
       <h3>${isVideo(src) ? 'Watching…' : 'Reading…'}</h3>
       <ul class="stages">${stages.map(s => `<li><i>${tick}</i>${s}</li>`).join('')}</ul></div></div>`;
   const lis = [...sheet.querySelectorAll('.stages li')], my = flow;
-  const res = await Extractor.extract({ url:flow.url, mode:flow.mode }, i => lis.forEach((li, k) => { li.className = k < i ? 'done' : k === i ? 'on' : ''; }));
+  const res = await Extractor.extract({ url:flow.url, mode:flow.mode, sample:flow.sample }, i => lis.forEach((li, k) => { li.className = k < i ? 'done' : k === i ? 'on' : ''; }));
   if (flow !== my) return;
+  if (!res.ok){ renderFail(res); return; }
   flow.res = res;
-  res.mode === 'instructional' ? renderInstr() : renderVisual();
+  if (res.mode === 'link') pinLink();
+  else if (res.mode === 'instructional') res.steps.length ? renderInstr() : renderEmpty('steps');
+  else res.frames.length ? renderVisual() : renderEmpty('pictures');
+}
+function renderFail(res){
+  const hard = ['bad_url', 'blocked'].includes(res.error);
+  sheet.innerHTML = head('dlg-add', 'Link stuck', esc(flow.url)) + `
+  <div class="sh-body"><div class="loading fail"><img class="bag" src="${CAT('art-paper-bag')}" alt=""><h3>Couldn't open it</h3><p>${esc(failMsg(res))}${hard ? '' : ' You can still pin it.'}</p></div></div>
+  <div class="sh-foot"><button type="button" class="ghost" data-back>Back</button><span class="spacer"></span>
+    ${hard ? '' : `<button type="button" class="secondary" id="retryBtn">Try again</button><button type="button" class="primary" id="pinBare">Pin anyway</button>`}</div>`;
+}
+function renderEmpty(what){
+  const r = flow.res, steps = what === 'steps';
+  sheet.innerHTML = head(steps ? 'dlg-steps' : 'dlg-frames', steps ? 'No steps found' : 'No pictures found', '') + `
+  <div class="sh-body">${resHead(r)}
+    <div class="claude-note"><img src="${CAT('dlg-guide')}" alt=""><span>${steps ? `This ${isVideo(r.source) ? 'video has no chapters' : 'page has no recipe or how-to card'} to read steps from. Pin it as a link, or start a guide and write the steps.` : 'This link has no pictures to pick. Pin it as a link instead.'}</span></div></div>
+  <div class="sh-foot"><button type="button" class="ghost" data-back>Back</button><span class="spacer"></span>
+    ${steps ? '<button type="button" class="secondary" id="startGuide">Start guide</button>' : ''}<button type="button" class="primary" id="pinLinkBtn">Pin link</button></div>`;
+}
+/* One Pin for the link: its picture, title and source; opens the player or the original */
+function pinLink(force){
+  const r = flow.res, dup = !force && dupOf(r.url, 'link');
+  if (dup){ closeSheet(); select([dup.id]); notify('Already pinned', 'art-pinned', { label:'Pin again', fn:() => { flow = { res:r }; pinLink(true); } }); return; }
+  const c = centre(), z0 = state.zTop, w = r.portrait ? 200 : 260;
+  board().pins.push({ id:uid(), kind:'image', x:Math.round(c.x - w/2), y:Math.round(c.y - 170), w, r:+(Math.random()*4-2).toFixed(1), z:++state.zTop, by:'jess',
+    data:{ src:r.cover, caption:r.title, source:r.source, href:r.url, url:r.url, t:null, author:r.author, embed:r.embed || null, link:true } });
+  finishPin('Pinned', z0);
 }
 function resHead(r){
   return `<div class="res-head"><div class="thumb"><img src="${r.cover}" alt="">${r.duration?`<span class="ts">${fmt(r.duration)}</span>`:''}</div>
@@ -2069,8 +2222,10 @@ function pickedSteps(){
   sheet.querySelectorAll('.rs-t').forEach(p => { flow.res.steps[+p.dataset.i].text = p.innerText.trim(); });
   return flow.res.steps.filter((_, i) => flow.sel[i]);
 }
-function pinGuide(){
+function pinGuide(force){
   const r = flow.res, steps = pickedSteps(); if (!steps.length) return;
+  const dup = !force && !r.sample && dupOf(r.url, 'instructional');
+  if (dup){ closeSheet(); select([dup.id]); notify('Already pinned', 'art-pinned', { label:'Pin again', fn:() => { flow = { res:r, sel:steps.map(() => true) }; r.steps = steps; pinGuide(true); } }); return; }
   const c = centre(), z0 = state.zTop;
   board().pins.push({ id:uid(), kind:'guide', x:Math.round(c.x - 180), y:Math.round(c.y - 260), w:360, r:+(Math.random()*2-1).toFixed(1), z:++state.zTop, by:'jess',
     data:{ title:r.title, source:r.source, url:r.url, author:r.author, steps:steps.map((s, i) => ({ ...s, n:i+1 })) } });
@@ -2084,27 +2239,31 @@ function pinSteps(){
 }
 function renderVisual(){
   const r = flow.res; flow.sel = r.frames.map(() => false);
-  sheet.innerHTML = head('dlg-frames', 'Pick frames', `${r.frames.length} found`) + `
+  sheet.innerHTML = head('dlg-frames', r.sample ? 'Pick frames' : 'Pick pictures', `${r.frames.length} found`) + `
   <div class="sh-body">${resHead(r)}
     <div class="grid-tools"><span>Tap to choose</span><button type="button" class="ghost" id="selAll">Select all</button></div>
     <div class="frames">${r.frames.map((f, i) => `<button type="button" class="frame" data-i="${i}" aria-pressed="false"><span class="ck">${tick}</span>
-      <span class="thumb"><img src="${f.src}" alt="">${f.t!=null?`<span class="ts">${fmt(f.t)}</span>`:''}</span>
+      <span class="thumb"><img src="${esc(f.src)}" alt="" loading="lazy">${f.t!=null?`<span class="ts">${fmt(f.t)}</span>`:''}</span>
       <span class="fc">${esc(f.caption)}</span></button>`).join('')}</div>
   </div>
   <div class="sh-foot"><button type="button" class="ghost" data-back>Back</button><span class="spacer"></span>
-    <button type="button" class="primary" id="pinFrames" disabled>Pin frames</button></div>`;
+    <button type="button" class="primary" id="pinFrames" disabled>Pin picks</button></div>`;
 }
 function updateVisFoot(){
   const n = flow.sel.filter(Boolean).length, b = $('#pinFrames');
-  b.disabled = !n; b.textContent = n ? `Pin ${n}` : 'Pin frames';
+  b.disabled = !n; b.textContent = n ? `Pin ${n}` : 'Pin picks';
   $('#selAll').textContent = flow.sel.every(Boolean) ? 'Clear all' : 'Select all';
 }
-function pinFrames(){
-  const r = flow.res, picked = r.frames.filter((_, i) => flow.sel[i]); if (!picked.length) return;
+async function pinFrames(){
+  const r = flow.res, my = flow, had = new Set(board().pins.map(p => p.data?.orig).filter(Boolean));
+  const all = r.frames.filter((_, i) => flow.sel[i]), picked = all.filter(f => !f.raw || !had.has(f.raw)); if (!all.length) return;
+  if (!picked.length){ closeSheet(); notify('Already pinned'); return; }
+  const b = $('#pinFrames'); if (b){ b.disabled = true; b.textContent = 'Saving…'; }
+  const srcs = await Promise.all(picked.map(f => f.raw ? keepImg(f.raw, 560) : f.src)); if (flow !== my) return;
   const c = centre(), z0 = state.zTop, cols = Math.min(4, picked.length), w = r.portrait ? 190 : 230;
   picked.forEach((f, i) => board().pins.push({ id:uid(), kind:'image', x:Math.round(c.x - cols*(w+30)/2 + (i%cols)*(w+30)), y:Math.round(c.y - 160 + Math.floor(i/cols)*(r.portrait?380:290)), w, r:+(Math.random()*4-2).toFixed(1), z:++state.zTop, by:'jess',
-    data:{ src:f.src, caption:f.caption, source:r.source, href:f.href, t:f.t, url:r.url } }));
-  finishPin(`${picked.length} pinned`, z0);
+    data:{ src:srcs[i], caption:f.caption || (f.t != null ? '' : r.title), source:r.source, href:f.href, t:f.t, url:r.url, orig:f.raw || undefined } }));
+  finishPin(`${picked.length} pinned${all.length > picked.length ? `, ${all.length - picked.length} already here` : ''}`, z0);
 }
 function finishPin(msg, z0){
   closeSheet(); saveSoon(); const b = board(), fresh = z0 == null ? [] : b.pins.filter(p => p.z > z0 && p.kind !== 'topping').map(p => p.id);
@@ -2274,6 +2433,13 @@ function pinPaste(){
   b.pins.push(...made); saveSoon(); renderMode();
   select(made.filter(q => q.kind !== 'toast' || !grid).map(q => q.id)); notify(`${made.filter(counted).length} pasted`);
 }
+/* Paste a link on the Board (Ctrl/Cmd+V) to open New pin with it filled in */
+let pasteT = 0;
+document.addEventListener('paste', e => {
+  if (e.target.closest?.('input,textarea,[contenteditable="true"]') || !scrim.hidden || !$('#home').hidden || !$('#viewer').hidden) return;
+  const u = firstUrl(e.clipboardData?.getData('text') || '');
+  if (u && detectSource(u)){ e.preventDefault(); clearTimeout(pasteT); openAdd('link', u); }
+});
 /* ---------- keyboard ---------- */
 document.addEventListener('keydown', e => {
   if (e.target.closest?.('input,textarea,[contenteditable="true"]') || !scrim.hidden || !$('#home').hidden) return;
@@ -2284,7 +2450,7 @@ document.addEventListener('keydown', e => {
     if (k === 'y'){ e.preventDefault(); hGo(1); return; }
     if (k === 'a'){ e.preventDefault(); select(board().pins.filter(p => p.kind !== 'toast' && counted(p)).map(p => p.id)); return; }
     if ((k === 'c' || k === 'x') && sel.size && !String(getSelection())){ e.preventDefault(); const q = [...sel].map(pinById).filter(Boolean); const n = pinCopy(q); if (k === 'x') removePins(q); else notify(`${n} copied`); return; }
-    if (k === 'v' && clip?.length){ e.preventDefault(); pinPaste(); return; }
+    if (k === 'v'){ clearTimeout(pasteT); if (clip?.length) pasteT = setTimeout(pinPaste, 80); return; } // the paste event below wins when the clipboard holds a link
     return;
   }
   if (!sel.size) return;
@@ -2442,7 +2608,7 @@ function renderEdFrames(){
   const vid = isVideo(ed.source), fr = edFrames();
   if (!vid){
     sheet.innerHTML = head('dlg-guide', 'Pick an image', ed.kind === 'guide' ? `Step ${ed.cur + 1}` : '') + `<div class="sh-body">
-    <div class="frames">${fr.map((f, i) => `<button type="button" class="frame" data-fi="${i}" aria-label="Image ${i + 1}"><span class="thumb"><img src="${f.src}" alt=""></span><span class="fc">Image ${i + 1}</span></button>`).join('')}</div>
+    <div class="frames">${fr.map((f, i) => `<button type="button" class="frame" data-fi="${i}" aria-label="Image ${i + 1}"><span class="thumb"><img src="${esc(f.src)}" alt="" loading="lazy"></span><span class="fc">Image ${i + 1}</span></button>`).join('')}</div>
   </div><div class="sh-foot"><button type="button" class="ghost" data-ed-back>Back</button></div>`;
     return;
   }
@@ -2718,6 +2884,10 @@ function setToastSize(inp, final){
 
 /* ---------- boot ---------- */
 openBoard(state.active);
+/* Shared from a phone's share sheet (manifest share_target) or opened as ?url=... */
+(() => { const q = new URLSearchParams(location.search); if (!['url','text','title','add'].some(k => q.has(k))) return;
+  const u = firstUrl([q.get('url'), q.get('text'), q.get('add'), q.get('title')].filter(Boolean).join(' '));
+  history.replaceState(null, '', location.pathname); if (u) setTimeout(() => openAdd('link', u), 250); })();
 /* Labels: off by default. Icons explain themselves with a tooltip on hover, focus or long-press */
 function setLabels(on){ state.labels = !!on; document.body.classList.toggle('show-lbl', state.labels); saveSoon(); document.querySelectorAll('[data-lblset]').forEach(b => b.setAttribute('aria-checked', String(state.labels))); const mi = document.querySelector('[data-more="labels"]'); if (mi) mi.setAttribute('aria-checked', String(state.labels)); requestAnimationFrame(() => { if (board().mode === 'canvas') updateSelBar(); }); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-lblset]'); if (b){ e.stopPropagation(); setLabels(!state.labels); } }, true);
