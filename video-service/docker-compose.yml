@@ -1,0 +1,20 @@
+# Laptop hosting: the video service plus a Cloudflare Tunnel so loaf.jessyux.com can reach it.
+# Secrets live in video-service/.env (never committed). See LAPTOP.md.
+services:
+  video:
+    build: .
+    restart: unless-stopped
+    environment:
+      SERVICE_TOKEN: ${SERVICE_TOKEN:?set SERVICE_TOKEN in .env}
+      COOKIES_FILE: /run/cookies.txt
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - ./cookies.txt:/run/cookies.txt:ro
+    # no published ports: only the tunnel container can reach it
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+    depends_on: [video]
